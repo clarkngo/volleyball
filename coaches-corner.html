@@ -372,6 +372,14 @@
       .lane { grid-template-columns: 1fr 5.5rem; }
       .lane .bar { grid-column: 1 / -1; grid-row: 2; }
       .seg label { padding: 0.32rem 0.4rem; }
+      /* Ratings table stacks into one card per position */
+      .rate-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .rate-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 0.75rem; padding: 0.6rem 0; border-top: 1px solid var(--border); }
+      .rate-table td { display: block; border-top: 0; padding: 0; }
+      .rate-table td:first-child { grid-column: 1 / -1; }
+      .rate-table td:nth-child(2)::before, .rate-table td:nth-child(3)::before { display: block; font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.25rem; }
+      .rate-table td:nth-child(2)::before { content: "Us"; color: var(--amber); }
+      .rate-table td:nth-child(3)::before { content: "Opponent"; color: var(--sky); }
       .box { padding: 1rem; }
       .search { max-width: none; }
     }
@@ -388,6 +396,7 @@
       body.print-plan #panel-coach > :not(.section-head):not(.planner) { display: none !important; }
     }
   </style>
+  <link rel="stylesheet" href="assets/site-extras.css" />
 </head>
 <body>
   <div class="blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
@@ -407,6 +416,7 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="tactical-board/">Tactical Board</a></li>
         <li><a href="prototypes/08-basic-drills.html">3D Drills</a></li>
+        <li><a class="gh-stars" href="https://github.com/clarkngo/volleyball" aria-label="Volleyball on GitHub">GitHub<span class="gh-count" hidden><svg class="gh-star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg><span class="gh-n"></span></span></a></li>
       </ul>
     </nav>
 
@@ -4421,5 +4431,6 @@
   renderTalks();
   showTab(location.hash.slice(1) || 'drills', false);
   </script>
+  <script src="assets/github-stars.js" defer></script>
 </body>
 </html>
