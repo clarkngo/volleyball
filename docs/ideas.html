@@ -102,12 +102,20 @@
       color: var(--muted);
     }
     .meta a { color: var(--pink); }
+  
+    html.light { color-scheme: light; --bg: #f7f7f5; --panel: #fff; --text: #111827; --muted: #4b5563; --cyan: #0f766e; --pink: #be185d; }
+    html.light h1, html.light #content th, html.light #content a { color: #0f766e; }
+    html.light #content strong { color: #111827; }
+    html.light #content code, html.light #content pre { background: #eef2f3; }
+    html.light #content, html.light #content td, html.light #content th, html.light .meta { border-color: rgba(15,23,42,0.12); }
+    html.light #content h2, html.light #content h3 { color: #92400e; }
   </style>
   <link rel="stylesheet" href="../assets/site-extras.css" />
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))document.documentElement.classList.add('light')}catch(e){}</script>
 </head>
 <body>
   <div class="wrap">
-    <p class="gh-row" style="float:right;margin:0.3rem 0 0"><a class="gh-stars" href="https://github.com/clarkngo/volleyball" aria-label="Volleyball on GitHub">GitHub<span class="gh-count" hidden><svg class="gh-star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg><span class="gh-n"></span></span></a></p>
+    <p class="gh-row" style="float:right;margin:0.3rem 0 0;display:flex;gap:0.4rem"><button type="button" class="theme-toggle" aria-label="Toggle light mode"></button><a class="gh-stars" href="https://github.com/clarkngo/volleyball" aria-label="Volleyball on GitHub">GitHub<span class="gh-count" hidden><svg class="gh-star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg><span class="gh-n"></span></span></a></p>
     <h1>Ideas backlog</h1>
     <p class="lede">
       Rendered from <a href="./IDEAS.md"><code>IDEAS.md</code></a> for
@@ -135,5 +143,6 @@
     }
   </script>
   <script src="../assets/github-stars.js" defer></script>
+  <script src="../assets/theme.js" defer></script>
 </body>
 </html>

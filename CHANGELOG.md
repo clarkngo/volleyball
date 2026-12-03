@@ -11,6 +11,7 @@ How to add entries after a change: see **[docs/CHANGELOG_GUIDE.md](docs/CHANGELO
 
 ### Added
 
+- **Site · Light mode** — a sun / moon button in the header of the homepage, Coach's Corner, and the ideas page switches between dark and light. The choice is saved in the browser (`theme`) and defaults to the system setting; a small script in `<head>` applies it before the page paints, so there's no flash. Light colors come from one `html.light` block of CSS variables per page, with accents darkened for contrast. Coach's Corner diagrams keep their dark stage in both themes. The 3D prototypes and the tactical board stay dark (`assets/theme.js`).
 - **Site · GitHub star counter** — every page's header (homepage, Coach's Corner, tactical board sidebar, ideas page, all nine prototypes) has a "GitHub ★ n" pill linking to the repo. The count comes from the GitHub API, is cached for an hour per browser, and the pill just says "GitHub" if the request fails (`assets/github-stars.js`, `assets/site-extras.css`).
 - **Prototypes · Prev / All / Next bar** — each prototype has a small top-right bar to step to the previous or next numbered prototype or back to the index. On phones, top panels start below it.
 - **Phone layout** — header links wrap instead of running off narrow screens; the Coach's Corner ratings table stacks into one card per position (Us / Opponent labelled) below 640px; the homepage hero is shorter and the stats row moved below the cards, so the prototype cards come up sooner.

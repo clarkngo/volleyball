@@ -395,8 +395,31 @@
       /* "Print" in the game plan prints only the planner. */
       body.print-plan #panel-coach > :not(.section-head):not(.planner) { display: none !important; }
     }
+  
+    /* ── Light theme ── */
+    html.light { color-scheme: light; }
+    html.light {
+      --bg: #f7f5f0; --surface: #ffffff; --surface-hover: #fffaf2;
+      --border: rgba(15,23,42,0.12); --border-hover: rgba(194,65,12,0.45);
+      --text: #111827; --muted: #4b5563;
+      --orange: #c2410c; --amber: #b45309; --blue: #1d4ed8; --sky: #0369a1;
+      --good: #15803d; --bad: #b91c1c; --neutral: #6b7280;
+    }
+    html.light .blob { opacity: 0.12; }
+    html.light .hero-cta, html.light .tab[aria-selected="true"], html.light .btn.primary { color: #fff; }
+    html.light .search, html.light select, html.light .toast { background: #fff; }
+    html.light .tag.plain, html.light .btn:not(.primary), html.light .sb-side { background: rgba(15,23,42,0.04); }
+    html.light .bar, html.light .budget-bar { background: rgba(15,23,42,0.08); }
+    html.light .bar::after { background: rgba(15,23,42,0.3); }
+    /* Diagrams stay on a dark stage in both themes: restore the dark palette inside them. */
+    html.light .viz, html.light .match-court {
+      --text: #f0f4ff; --muted: #8a99b8; --orange: #ff8c00; --amber: #ffb730; --blue: #3b82f6; --sky: #7dd3fc;
+      --good: #4ade80; --bad: #f87171; --neutral: #94a3b8; --border: rgba(255,255,255,0.1);
+      background-color: #0d1220; color: var(--text);
+    }
   </style>
   <link rel="stylesheet" href="assets/site-extras.css" />
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))document.documentElement.classList.add('light')}catch(e){}</script>
 </head>
 <body>
   <div class="blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
@@ -416,6 +439,7 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="tactical-board/">Tactical Board</a></li>
         <li><a href="prototypes/08-basic-drills.html">3D Drills</a></li>
+        <li><button type="button" class="theme-toggle" aria-label="Toggle light mode"></button></li>
         <li><a class="gh-stars" href="https://github.com/clarkngo/volleyball" aria-label="Volleyball on GitHub">GitHub<span class="gh-count" hidden><svg class="gh-star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg><span class="gh-n"></span></span></a></li>
       </ul>
     </nav>
@@ -4432,5 +4456,6 @@
   showTab(location.hash.slice(1) || 'drills', false);
   </script>
   <script src="assets/github-stars.js" defer></script>
+  <script src="assets/theme.js" defer></script>
 </body>
 </html>
